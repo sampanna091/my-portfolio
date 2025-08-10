@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Toggle Test</title>
+<style>
+  body {
+    transition: background-color 0.3s ease;
+    background-color: white;
+    color: black;
+  }
+  body.dark {
+    background-color: #222;
+    color: white;
+  }
+</style>
+</head>
+<body>
+<label>
+  <input type="checkbox" id="toggle-theme" />
+  Toggle Dark Mode
+</label>
+
+<script>
+  const toggle = document.getElementById('toggle-theme');
+  // Load saved preference
+  if(localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
+    toggle.checked = true;
+  }
+  toggle.addEventListener('change', () => {
+    if(toggle.checked) {
+      document.body.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.body.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  });
+</script>
+</body>
+</html>
+
